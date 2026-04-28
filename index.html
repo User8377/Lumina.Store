@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina.Store | Premium Digital Assets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #080B14;
+            --bg-secondary: #0F1623;
+            --bg-card: #151C2C;
+            --accent-blue: #00E5FF;
+            --accent-gold: #FFD700;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --glow-blue: 0 0 20px rgba(0, 229, 255, 0.4);
+            --glow-gold: 0 0 15px rgba(255, 215, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Header */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(8, 11, 20, 0.85); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light); padding: 20px 0;
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 800; text-decoration: none; color: var(--text-main); letter-spacing: -1px; }
+
+        /* Hero Section */
+        .hero { padding: 160px 0 100px; text-align: center; background: radial-gradient(circle at 50% 30%, rgba(0, 229, 255, 0.1) 0%, transparent 50%); }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 40px; }
+
+        /* Products Grid */
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 700; margin-bottom: 60px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), var(--glow-blue);
+        }
+
+        .product-img-container { width: 100%; height: 220px; overflow: hidden; background: #000; }
+        .product-img-container img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .product-card:hover img { transform: scale(1.05); }
+
+        .product-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-content h3 { font-size: 1.5rem; margin-bottom: 12px; font-weight: 700; }
+        .product-content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; flex-grow: 1; }
+
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .price { font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); text-shadow: var(--glow-gold); }
+
+        .buy-btn {
+            background: linear-gradient(135deg, var(--accent-blue), #0088FF);
+            color: var(--bg-primary);
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: var(--glow-blue);
+        }
+
+        .buy-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 229, 255, 0.6); }
+
+        footer { padding: 60px 0 30px; border-top: 1px solid var(--border-light); text-align: center; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">LUMINA<span style="color:var(--accent-blue)">.</span>STORE</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="gradient-text">Elevate Your Digital Workflow</h1>
+            <p>Premium AI prompts and cinematic templates for the next generation of creators.</p>
+        </div>
+    </section>
+
+    <section id="products" class="section">
+        <div class="container">
+            <h2 class="section-title">Featured <span class="gradient-text">Products</span></h2>
+            <div class="products-grid" id="products-grid">
+                <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Syncing with Cloud Database...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lumina.Store | Managed via Cloud JSON</p>
+        </div>
+    </footer>
+
+    <script>
+        // رابط الـ npoint الخاص بك تم وضعه هنا بنجاح
+        const npointUrl = 'https://api.npoint.io/20cafb156e7fe7d867e9'; 
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(npointUrl);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const products = await response.json();
+                const grid = document.getElementById('products-grid');
+                
+                grid.innerHTML = ''; 
+
+                products.forEach(product => {
+                    grid.innerHTML += `
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="${product.image}" alt="${product.name}">
+                            </div>
+                            <div class="product-content">
+                                <h3>${product.name}</h3>
+                                <p>${product.description || 'Premium digital asset crafted for quality.'}</p>
+                                <div class="price-row">
+                                    <span class="price">${product.price}</span>
+                                    <a href="${product.link}" class="buy-btn" target="_blank">
+                                        ${product.price === 'FREE' ? 'Get It Free' : 'Buy Now'}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                document.getElementById('products-grid').innerHTML = 
+                    `<p style="grid-column: 1/-1; text-align: center; color: #ff4444;">
+                        Check your connection or npoint data.
+                    </p>`;
+            }
+        }
+
+        window.onload = loadProducts;
+    </script>
+</body>
+</html>
